@@ -1,0 +1,40 @@
+<mat-toolbar color="primary">
+  <mat-toolbar-row class="toolbar-row">
+    <span class="toolbar-title">
+      <mat-icon class="toolbar-icon">person</mat-icon>
+      Hackathon Globe
+    </span>
+
+    <span class="toolbar-btn" (click)="handleSearch()">
+      <mat-icon class="toolbar-icon">find_replace</mat-icon>
+      Simulation
+    </span>
+  </mat-toolbar-row>
+</mat-toolbar>
+
+<mat-grid-list cols="4" rowHeight="100vh" gutterSize="0px">
+  <!-- Globe on the left -->
+  <mat-grid-tile colspan="3">
+    <div #globeContainer class="globe"></div>
+  </mat-grid-tile>
+
+  <!-- Meteorite info on the right -->
+  <mat-grid-tile colspan="1">
+    <div class="info-panel" style="width: 100%;">
+      <h3>Asteroid Info</h3>
+      <p>Click on an asteroid for details:</p>
+
+      <div *ngIf="selectedMeteorite">
+        <strong>Name: {{selectedMeteorite.name}}</strong><br>
+        <p>Mass: {{ (selectedMeteorite.mass / 1000) | number:'1.0-2' }} kg</p>
+        <p>Velocity: {{(selectedMeteorite.velocity * 3.6) | number:'1.0-2'}} km/h</p><br>
+      </div>
+      <div *ngIf="!selectedMeteorite">
+        No asteroid selected
+      </div>
+
+      <hr>
+    </div>
+  </mat-grid-tile>
+  <app-chatbot></app-chatbot>
+</mat-grid-list>

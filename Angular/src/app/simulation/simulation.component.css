@@ -1,0 +1,514 @@
+/* -------------------- Host / Fundal general -------------------- */
+:host {
+  display: block;
+  height: 100vh;
+  width: 100vw;
+  margin: 0;
+  font-family: 'Roboto', 'Segoe UI', sans-serif;
+  color: #e6eef5;
+  background: radial-gradient(ellipse at bottom, #0b0f18 0%, #05070d 100%);
+  overflow: hidden;
+}
+
+/* -------------------- Toolbar -------------------- */
+mat-toolbar {
+  background: rgba(10, 14, 25, 0.9);
+  backdrop-filter: blur(8px);
+  color: #e6eef5;
+  border-bottom: 1px solid rgba(0, 255, 255, 0.15);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+  letter-spacing: 0.5px;
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+mat-toolbar mat-icon {
+  color: #00ffff;
+  margin-right: 8px;
+  text-shadow: 0 0 8px rgba(0, 255, 255, 0.6);
+}
+
+.home-btn {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.2s ease;
+}
+
+.home-btn:hover {
+  color: #00eaff;
+}
+
+/* -------------------- Form & Map Layout -------------------- */
+.form-map-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem;
+  height: calc(100vh - 64px); /* scade toolbar-ul */
+  box-sizing: border-box;
+}
+
+.form {
+  flex: 1 1 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: rgba(12, 16, 25, 0.9);
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+}
+
+.form input {
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: none;
+  outline: none;
+  margin-top: 4px;
+}
+
+.form button {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #00ffff;
+  color: #0b0f18;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.form button:disabled {
+  background: rgba(0, 255, 255, 0.3);
+  cursor: not-allowed;
+}
+
+.form button:hover:not(:disabled) {
+  background: #00eaff;
+  transform: translateY(-1px);
+}
+
+/* -------------------- Glob / Cesium Container -------------------- */
+
+
+/* -------------------- Info Panel -------------------- */
+.info-panel {
+  flex: 1 1 250px;
+  padding: 20px;
+  height: 100%;
+  box-sizing: border-box;
+  background: rgba(12, 16, 25, 0.9);
+  backdrop-filter: blur(10px);
+  border-left: 1px solid rgba(0, 255, 255, 0.2);
+  color: #e6eef5;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  overflow-y: auto;
+  transition: background 0.3s ease;
+}
+
+.info-panel:hover {
+  background: rgba(15, 20, 30, 0.95);
+}
+
+.info-panel h3 {
+  color: #00eaff;
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.info-panel div {
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+.info-panel div:hover {
+  background: rgba(0, 255, 255, 0.08);
+}
+
+/* -------------------- Scrollbar Custom -------------------- */
+.info-panel::-webkit-scrollbar {
+  width: 6px;
+}
+
+.info-panel::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 255, 255, 0.5);
+  border-radius: 3px;
+}
+
+.info-panel::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 255, 255, 0.8);
+}
+
+/* -------------------- Responsivitate -------------------- */
+@media (max-width: 1024px) {
+  .form-map-container {
+    flex-direction: column;
+    height: auto;
+  }
+
+
+}
+
+@media (max-width: 768px) {
+  .info-panel {
+    font-size: 0.85rem;
+    padding: 14px;
+  }
+
+  mat-toolbar {
+    font-size: 0.9rem;
+    padding: 0 8px;
+  }
+}
+/* Container vertical */
+.form-map-container-vertical {
+  display: flex;
+  flex-direction: column; /* formular + glob + info sub formă verticală */
+  gap: 1rem;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+/* Formular stilizat */
+.form-stylized {
+  background: rgba(15, 20, 35, 0.9);
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-stylized h3 {
+  color: #00eaff;
+  font-size: 1.2rem;
+  margin: 0 0 10px 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.input-group label {
+  font-weight: 500;
+  color: #e6eef5;
+}
+
+.input-group input {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  outline: none;
+  background: rgba(0, 0, 0, 0.15);
+  color: #e6eef5;
+  transition: border-color 0.2s ease;
+}
+
+.input-group input:focus {
+  border-color: #00eaff;
+}
+
+/* Buton stilizat */
+.form-stylized button {
+  align-self: flex-start;
+  padding: 8px 16px;
+  background: #00ffff;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.form-stylized button:hover:not(:disabled) {
+  background: #00eaff;
+  transform: translateY(-1px);
+}
+
+.form-stylized button:disabled {
+  background: rgba(0, 255, 255, 0.3);
+  cursor: not-allowed;
+}
+
+/* Info Panel rămâne lateral (sau poate fi sub glob pe mobil) */
+.info-panel {
+  margin-top: 1rem;
+  padding: 15px;
+  background: rgba(12, 16, 25, 0.9);
+  border-left: 1px solid rgba(0, 255, 255, 0.2);
+  border-radius: 8px;
+  color: #e6eef5;
+}
+
+
+/* Formular stilizat */
+.form-stylized {
+  background: rgba(15, 20, 35, 0.9);
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+
+#cesiumContainer {
+  width: 800px;    /* lățime fixă */
+  height: 600px;   /* înălțime fixă */
+  border-radius: 8px;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+  overflow: hidden;
+}
+.cesium-widget,
+.cesium-widget canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+.toolbar-row {
+  display: flex;
+  justify-content: space-between; /* titlu în stânga, home în dreapta */
+  align-items: center;           /* aliniere verticală */
+  padding: 0 16px;               /* spațiu pe stânga și dreapta */
+}
+
+.toolbar-title {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* spațiu între icon și text */
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.home-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px; /* spațiu între icon și text */
+  cursor: pointer;
+}
+
+.toolbar-icon {
+  vertical-align: middle;
+}
+.meteorite-select {
+  width: 100%;
+  background: rgba(0, 255, 255, 0.05);
+  border-radius: 6px;
+  padding: 2px 6px;
+}
+
+.meteorite-select.mat-form-field {
+  color: #e6eef5;
+}
+
+.meteorite-select .mat-form-field-flex {
+  background: rgba(12, 16, 25, 0.9);
+  border-radius: 6px;
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.meteorite-select.mat-form-field.mat-focused .mat-form-field-outline {
+  color: #00eaff;
+  border-color: #00eaff;
+}
+
+.mat-select-panel {
+  background: rgba(15, 20, 35, 0.95);
+  color: #e6eef5;
+  border-radius: 8px;
+}
+
+.mat-option {
+  padding: 8px 16px;
+}
+
+.mat-option:hover {
+  background: rgba(0, 255, 255, 0.15);
+  color: #00eaff;
+}
+.meteorite-select {
+  width: 100%;
+  background: rgba(0, 255, 255, 0.05);
+  border-radius: 6px;
+  padding: 2px 6px;
+}
+
+.meteorite-select.mat-form-field {
+  color: #e6eef5;
+}
+
+.meteorite-select .mat-form-field-flex {
+  background: rgba(12, 16, 25, 0.9);
+  border-radius: 6px;
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.meteorite-select.mat-form-field.mat-focused .mat-form-field-outline {
+  color: #00eaff;
+  border-color: #00eaff;
+}
+
+.mat-select-panel {
+  background: rgba(15, 20, 35, 0.95);
+  color: #e6eef5;
+  border-radius: 8px;
+}
+
+.mat-option {
+  padding: 8px 16px;
+}
+
+.mat-option:hover {
+  background: rgba(0, 255, 255, 0.15);
+  color: #00eaff;
+}
+/* Containerul mat-form-field */
+.meteorite-select {
+  width: 100%;
+}
+
+/* Flex-ul intern */
+.meteorite-select .mat-form-field-flex {
+  background: rgba(0, 0, 0, 0.95);   /* fundal negru */
+  border-radius: 6px;
+  border: 1px solid rgba(0, 255, 255, 0.3); /* border aqua */
+  padding: 0 10px;
+  color: #00ffff; /* text aqua */
+}
+
+/* Label */
+.meteorite-select .mat-form-field-label {
+  color: #00ffff !important; 
+}
+
+/* Outline la focus */
+.meteorite-select.mat-focused .mat-form-field-outline {
+  border-color: #00ffff;
+}
+
+/* Panel cu opțiuni */
+.mat-select-panel {
+  background: rgba(0, 0, 0, 0.95);   /* fundal negru */
+  color: #00ffff;                     /* text aqua */
+  border-radius: 8px;
+}
+
+/* Opțiuni */
+.mat-option {
+  padding: 8px 16px;
+  color: #00ffff;
+}
+
+.mat-option:hover {
+  background: rgba(0, 255, 255, 0.2); /* hover aqua */
+  color: #0b0f18;                      /* text mai închis la hover */
+}
+
+/* Scrollbar custom */
+.mat-select-panel::-webkit-scrollbar {
+  width: 6px;
+}
+
+.mat-select-panel::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 255, 255, 0.5);
+  border-radius: 3px;
+}
+
+.mat-select-panel::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 255, 255, 0.8);
+}
+/* Folosim ::ng-deep pentru Angular Material */
+::ng-deep .meteorite-select .mat-form-field-flex {
+  background-color: #000000 !important;   /* fundal negru */
+  border-radius: 6px;
+  border: 1px solid #00ffff !important;  /* border aqua */
+  color: #00ffff !important;
+}
+
+::ng-deep .meteorite-select .mat-form-field-label {
+  color: #00ffff !important;             /* label aqua */
+}
+
+::ng-deep .mat-select-arrow {
+  color: #00ffff !important;             /* sageata combo box */
+}
+
+::ng-deep .mat-select-panel {
+  background-color: #000000 !important;  /* panel negru */
+  color: #00ffff !important;             /* text aqua */
+  border-radius: 8px;
+}
+
+/* Opțiuni individuale */
+::ng-deep .mat-option {
+  color: #00ffff !important;
+}
+
+::ng-deep .mat-option:hover {
+  background: rgba(0, 255, 255, 0.2) !important; /* hover aqua */
+  color: #0b0f18 !important;
+}
+
+/* Scrollbar custom */
+::ng-deep .mat-select-panel::-webkit-scrollbar {
+  width: 6px;
+}
+
+::ng-deep .mat-select-panel::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 255, 255, 0.5);
+  border-radius: 3px;
+}
+
+::ng-deep .mat-select-panel::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 255, 255, 0.8);
+}
+mat-grid-list {
+  width: 100vw !important;
+  height: 100vh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+mat-grid-tile {
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+}
+:host {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+}
+
+.globe {
+  width: 100%;
+  height: 100%;
+}

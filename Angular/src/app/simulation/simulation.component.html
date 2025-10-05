@@ -1,0 +1,62 @@
+<mat-toolbar color="primary">
+  <mat-toolbar-row class="toolbar-row">
+    <span class="toolbar-title">
+      <mat-icon class="toolbar-icon">person</mat-icon>
+      Hackathon Globe
+    </span>
+
+    <span class="home-btn" (click)="handleSearch()">
+      <mat-icon class="toolbar-icon">home</mat-icon>
+      Home
+    </span>
+  </mat-toolbar-row>
+</mat-toolbar>
+
+<mat-grid-list cols="4" rowHeight="100vh" gutterSize="0px">
+  <!-- Formular stilizat -->
+     <mat-grid-tile colspan="3">
+  <div class="form-stylized">
+    <h3>Impact Simulation</h3>
+<!-- Combo box negru cu aqua -->
+<mat-form-field appearance="fill" class="meteorite-select">
+  <mat-label>Select Asteroid</mat-label>
+  <mat-select [(value)]="selectedMeteorite" (selectionChange)="onMeteoriteSelected()">
+    <mat-option *ngFor="let meteor of meteorites" [value]="meteor">
+      {{ meteor.name }}
+    </mat-option>
+  </mat-select>
+</mat-form-field>
+
+
+    <div class="input-group">
+      <label>Mass (kg):</label>
+      <input type="number" [(ngModel)]="mass">
+    </div>
+    <div class="input-group">
+      <label>Velocity (m/s):</label>
+      <input type="number" [(ngModel)]="velocity">
+    </div>
+    <button (click)="simulateImpact()" [disabled]="!impactZone">Simulate Impact</button>
+  </div>
+
+  <!-- Glob Cesium -->
+  <div id="cesiumContainer"></div>
+</mat-grid-tile>
+<mat-grid-tile colspan="1"  style="width: 100%;">
+  <!-- Info Panel -->
+  <div *ngIf="impactZone" class="info-panel">
+    <h3>Impact zone</h3>
+    <div>Latitude: {{ impactZone?.lat?.toFixed(2) }}°</div>
+    <div>Longitude: {{ impactZone?.lon?.toFixed(2) }}°</div>
+    <div>Impact radius: {{ impactZone?.radiusKm }} km</div>
+    <div>Impact depth: {{ impactZone?.depthM }} m</div>
+    <div>Earthquake magnitude: {{ -impactZone?.magnitude }}</div>
+  </div>
+
+  <div *ngIf="impactZone == null" class="info-panel">
+    <h3>Impact zone</h3>
+    <div>Select a location for impact</div>
+  </div>
+  </mat-grid-tile>  
+  <app-chatbot></app-chatbot>
+</mat-grid-list>
